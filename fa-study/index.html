@@ -173,7 +173,7 @@ dl.gloss dt{font:700 16px var(--sans);margin-top:10px}dl.gloss dd{margin:2px 0 0
 .page.wide{max-width:860px}
 .mx{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px 4px 10px;border-bottom:1px solid var(--line)}
 .mx a{padding:10px 12px!important;border:1px solid var(--line);border-radius:8px;font-weight:700;justify-content:center}
-.xband{max-width:1100px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.xband{max-width:1100px;margin:0 auto 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
 .xcard{display:grid;gap:4px;padding:16px 18px;border-radius:14px;border:2px solid var(--ink);text-decoration:none;color:var(--ink);font-family:var(--sans)}
 .xcard b{font-size:20px}.xcard span{color:var(--mut);font-size:14.5px}.xcard:hover{background:var(--soft)}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 16px}
@@ -1800,6 +1800,102 @@ calc([['Net sales: 2,600,000 + 20,000 − 26,000',2594000],['Cost of goods sold:
 calc([['Current assets: cash 185,000 + net A/R 399,000 + inventory 352,000 + prepaid 24,000','960,000'],['Current liabilities: A/P 310,000 + unearned 40,000 + salaries 18,000 + interest 10,000','378,000'],['=Current ratio: 960,000 ÷ 378,000','2.54'],['Total assets: 960,000 + equipment (900,000 − 360,000) 540,000','1,500,000'],['Total liabilities: 378,000 + note 300,000','678,000'],['=Debt to total assets: 678,000 ÷ 1,500,000','45.2%']])+'<p>Check: liabilities 678,000 + capital 822,000 = total assets 1,500,000. The note is due in 2029, so it is a long-term liability.</p>'}
 };
 
+// MCQ-only practice papers. Items: [question, options, correct index, explanation, chapter, points]
+const PREFINAL={id:'prefinal',key:'exam-prefinal',title:'Pre-Final (course practice paper)',minutes:120,
+sub:'The course\'s own 40-question pre-final, rebuilt so you can sit it under exam conditions. 2 hours · 98.5 points.',
+note:'Answer key taken from the graded attempt you uploaded (green ticks); the student\'s name and marks are left out. Items 14, 27 and 28 were marked wrong in that attempt, so their answers here are worked out from the standard rules (item 28\'s correct figure isn\'t among its options). Items 20 and 36 follow the key but rely on an assumption. Each explanation says so — check these with your lecturer.',
+mcq:[
+['Eli\'s Clinic started the year with total assets of ₱300,000 and total liabilities of ₱200,000. During the year it recorded ₱400,000 of revenues and ₱300,000 of expenses, and Eli withdrew ₱50,000. By how much did Eli\'s capital change during the year?',['₱50,000','₱250,000','₱200,000','₱100,000'],0,'Net income 100,000 − withdrawals 50,000 = +50,000. The beginning assets and liabilities are distractors.',1],
+['When is depreciation recorded?',['When the asset is received','When the asset is ordered','When the asset is actually used in operations','When the asset is available for use'],3,'PAS 16: depreciation begins when the asset is available for use, even if not yet used.',8],
+['ABM Trading had supplies of ₱105,000 at the beginning of 2025, bought ₱300,000 more, and had ₱95,000 unused at year-end. Supplies expense for 2025:',['₱290,000','₱70,000','₱310,000','₱300,000'],2,'105,000 + 300,000 − 95,000 = 310,000.',3],
+['Clinic Service, year ended Dec 31, 2025: accounts payable 19,000; accounts receivable 13,000; accumulated depreciation 26,000; advertising expense 21,200; cash 15,000; owner\'s capital 104,000; drawings 11,000; depreciation expense 12,000; insurance expense 3,800; note payable 72,000; prepaid insurance 7,200; rent expense 16,000; salaries and wages expense 32,000; service revenue 135,000; supplies 5,000; supplies expense 6,000; equipment 210,000. Net income:',['₱14,000','₱43,000','₱135,000','₱44,000'],3,'Expenses = 21,200 + 12,000 + 3,800 + 16,000 + 32,000 + 6,000 = 91,000; 135,000 − 91,000 = 44,000. Drawings are not an expense.',1],
+['Ruiz Medical Clinic: total revenue ₱150,000; total expenses including income tax ₱128,000; beginning capital ₱45,000. Ending capital:',['₱22,000','₱67,000','₱105,000','₱45,000'],1,'45,000 + (150,000 − 128,000) = 67,000.',1],
+['Which best describes an accrued expense?',['An asset purchased but not yet used','An expense paid before it is incurred','An expense incurred but not yet paid','Revenue received before it is earned'],2,'Accrued = incurred, not yet paid or recorded.',3],
+['Sally keeps cash-basis records. In 2022 she collected ₱860,000 from clients and paid ₱590,000 of operating expenses. Jan 1 / Dec 31 balances: accrued liabilities 270,000 / 330,000; prepaid expenses 190,000 / 365,000; accounts receivable 315,000 / 175,000; unearned service revenue 85,000 / 125,000. Net income on the accrual basis:',['₱650,000','₱720,000','₱40,000','₱205,000'],3,'Revenue = 860,000 − 140,000 (A/R fell) − 40,000 (unearned rose) = 680,000. Expenses = 590,000 + 60,000 (accrued rose) − 175,000 (prepaid rose) = 475,000. NI = 205,000.',3],
+['On Jan 1, 2025 Sha Company bought a machine for ₱504,000, placed in service March 1. Shipping ₱4,000; installation and testing ₱6,000; life 10 years; salvage ₱34,000; straight-line. 2025 depreciation:',['₱48,000','₱42,000','₱44,000','₱40,000'],3,'(514,000 − 34,000) ÷ 10 = 48,000 × 10/12 = 40,000.',8],
+['Family Community Pharmacy recorded revenue of ₱1,050,000 and expenses (excluding income tax) of ₱480,000; tax rate 20%. Net taxable income:',['₱456,000','₱434,000','₱570,000','₱145,000'],2,'Taxable income = 1,050,000 − 480,000 = 570,000 (tax would be 114,000; net income after tax 456,000).',1],
+['Unearned revenues are:',['Recorded as an asset','Liabilities created when a customer pays in advance, before the revenue is earned','Revenues earned but not yet collected that increase owner\'s equity','Revenues earned and received in cash'],1,'Cash received before performance creates an obligation.',3],
+['The main purpose of adjusting entries is:',['To update the accounts before preparing the financial statements','To determine the profit earned during the period','To record cash receipts and payments','To balance the accounting records'],0,'They bring revenues, expenses, assets and liabilities up to date.',3],
+['Which applies under FOB shipping point?',['None of the answers are correct','Freight charges should be paid by the seller','Goods transfer ownership upon arrival at shipping point','Both answers are correct'],2,'Ownership passes to the buyer at the shipping point; the buyer pays freight.',7],
+['Joker Company bought a new machine and rearranged its assembly line (more efficient, same useful life): machine ₱150,000; labor to install ₱28,000; parts added in rearranging with no future benefit ₱80,000; labor and overhead to rearrange ₱36,000. Amount to capitalise:',['₱294,000','₱150,000','₱178,000','₱214,000'],3,'150,000 + 28,000 + 36,000 = 214,000; parts with no future benefit are expensed.',8],
+['Land is acquired with an old building that is immediately demolished to build a plant. The demolition cost should be:',['Added to the cost of the plant','Added to the cost of the land','Amortised between demolition and completion of the plant','Expensed as incurred'],1,'Standard texts (Kieso, Valix) add it to the land: it is a cost of getting the land ready for use. The attempt you uploaded chose this and was marked wrong, so your lecturer\'s key may differ — ask.',8],
+['In accounting for the sale of plant assets:',['A loss is recognised when proceeds exceed book value','A loss is recorded when book value is less than proceeds','A gain is recognised when book value exceeds proceeds','A gain is recognised when proceeds exceed the asset\'s book value'],3,'Gain = proceeds − book value when positive.',8],
+['Which is NOT a characteristic of adjusting entries?',['Adjusting entries are optional in the accounting cycle','They may affect reported net income','They affect at least one nominal and one real account','They are recorded before the financial statements are prepared'],0,'Adjusting entries are required whenever statements are prepared.',3],
+['Under the asset method, a prepaid expense is initially recorded:',['As revenue','As a liability','As an asset','As an expense'],2,'Asset method: Dr Prepaid (asset), Cr Cash.',3,1],
+['Forty percent of Best Enterprises\' total assets are financed by borrowing. Total liabilities are ₱600,000 (40% of assets). Owner\'s equity:',['₱240,000','₱2,100,000','₱900,000','₱1,500,000'],2,'Assets = 600,000 ÷ 40% = 1,500,000; equity = 900,000.',1],
+['The basic objective of the notes to financial statements is:',['To present disaggregations and disclosures for transparency and informed decisions','To present details of all transactions','To present the auditor\'s opinion','To report the balance sheet, income statement and cash-flow statement'],0,'Notes provide the detail and disclosures behind the statements (full disclosure).',1],
+['On Jan 1, 2025 ABM Trading acquired office equipment for ₱150,000 less a 5% trade discount and a 10% purchase discount. Life 5 years; residual value ₱10,000. 2025 depreciation:',['₱25,500','₱27,500','₱26,500','₱20,500'],2,'Key: (150,000 × 95% − 10,000) ÷ 5 = 26,500. The 10% purchase (cash) discount is not deducted in the key — it is treated as not yet taken. If it were taken, the answer would be 23,650 (not an option).',8],
+['On Sept 1, 2026 ABM Trading received a 90-day, 10% note for ₱100,000 (360-day year). Accrued interest at Sept 30, 2026:',['₱833','₱900','₱867','₱800'],0,'100,000 × 10% × 30/360 = 833.',6],
+['Mont Corporation, fiscal year ended Oct 31, 2025: cash from customers 300,000; revenue recognised 378,000; cash paid for expenses 180,000; computers bought for 45,000 (annual depreciation 15,000); expenses incurred excluding depreciation 230,000; bank loan proceeds 100,000. Accrual-basis net income:',['₱148,000','₱105,000','₱133,000','₱75,000'],2,'378,000 − 230,000 − 15,000 = 133,000. Cash flows and the loan are irrelevant.',3],
+['Grabe bought equipment for ₱475,000 on June 30, 2024 (10-year life, no residual, straight-line), but the accountant expensed the whole cost. Effect on 2024 net income:',['Understated ₱427,500','Understated ₱451,250','Understated ₱23,750','Understated ₱47,500'],1,'Should be depreciation of 475,000 ÷ 10 × 6/12 = 23,750; expensed 475,000 → NI understated by 451,250.',8],
+['Light Company bought a computer: list price ₱152,000; trade discount and rebates ₱56,000; installation and assembly ₱3,200; delivery and handling ₱6,400; purchase discount 2%. Acquisition cost:',['₱105,680','₱94,080','₱160,600','₱103,680'],3,'96,000 × 98% = 94,080 + 3,200 + 6,400 = 103,680.',8],
+['Lorenzo Specialty Hospital, first year: expenses ₱300,000; unrealised foreign-currency gains (OCI) ₱50,000; retained earnings ₱0 at start and ₱200,000 at end. Which is true?',['Total assets equal ₱550,000','Total comprehensive income equals ₱500,000','Revenues equal ₱500,000','Total stockholders\' equity equals ₱200,000'],2,'Net income 200,000 = revenues − 300,000 → revenues 500,000. Total comprehensive income = 250,000.',10],
+['The primary difference between ordinary and extraordinary repairs is that extraordinary repairs:',['Are an expense of the current period','Are needed to keep the asset in good condition','Extend the useful life or increase the residual value of the asset','Are periodic in nature'],2,'Extraordinary repairs are capital expenditures.',8],
+['Jose Velarde receives trade discounts of 20% and 10%. A March 20, 2023 invoice shows list price ₱600,000, freight ₱15,000, terms 2/10, n/30. The purchase should be recorded at:',['₱447,000','₱432,000','₱555,000','₱480,000'],0,'600,000 × 80% × 90% = 432,000 + 15,000 freight billed on the invoice = 447,000 (gross method). The attempt you uploaded chose 432,000 and was marked wrong — the freight is part of the cost.',7],
+['Excel Company had 2022 revenues of ₱350,000 and expenses of ₱230,000. Year-end liabilities ₱450,000; owner\'s equity at the start of the year ₱150,000. Total assets at year-end:',['₱600,000','₱900,000','₱800,000','₱500,000'],0,'<b>Flawed item.</b> Correct working: ending equity = 150,000 + 120,000 = 270,000; assets = 450,000 + 270,000 = <b>₱720,000</b>, which is not among the choices. ₱600,000 (the uploaded attempt\'s choice, marked wrong) ignores net income. It is marked "correct" here only so the paper can be scored; ask your lecturer for the intended figures.',1],
+['A tornado destroyed the warehouse on March 15. Salvaged data: beginning inventory ₱28,000; purchases ₱17,000; sales ₱55,000; sales returns ₱700; gross profit ratio 35%. Estimated cost of the lost inventory:',['₱28,000','₱35,295','₱9,705','₱45,000'],2,'Net sales 54,300 × 65% = COGS 35,295; goods available 45,000 − 35,295 = 9,705 (gross profit method).',7],
+['The primary objective of financial accounting is:',['To provide financial statements that help external users analyse an organisation\'s activities','To provide information on the costs and benefits of products and services','To serve the decision needs of internal users','To monitor and control company activities'],0,'Financial accounting serves external users; managerial accounting serves internal users.',1],
+['Avenue Real Estate, Dec 31, 2025: cash 25,000; prepaid insurance 40,000; accounts receivable 50,000; inventory 80,000; land held for investment 75,000; land 120,000; building 110,000 less accumulated depreciation 20,000; trademark 70,000. Total current assets:',['₱200,000','₱195,000','₱115,000','₱270,000'],1,'25,000 + 40,000 + 50,000 + 80,000 = 195,000.',4],
+['ABM Trading, September 2026: sales 500,000; purchases 376,000; sales discounts 5,000; purchase returns 8,800; cost of sales 341,200; merchandise inventory Sept 1 45,000. Inventory at Sept 30:',['₱73,000','₱74,000','₱71,000','₱72,000'],2,'Goods available = 45,000 + 376,000 − 8,800 = 412,200; − 341,200 = 71,000.',7],
+['Best Clinic: Jan 1, 2022 assets ₱1,500,000, liabilities ₱490,000. Six months later assets ₱1,900,000, liabilities ₱356,000. The owner withdrew ₱150,000 cash and ₱5,000 of supplies, and invested ₱245,000 cash plus equipment that cost ₱250,000 with a fair value of 60% of cost. Net income:',['₱194,000','₱1,105,000','₱294,000','₱1,355,000'],2,'Equity rose 1,544,000 − 1,010,000 = 534,000 = NI + 395,000 (245,000 + 150,000 fair value) − 155,000 → NI = 294,000.',1],
+['On Jan 1, 2025 ABM Trading bought a 3-year insurance policy for ₱210,000, recorded as Insurance Expense. Dec 31, 2025 adjusting amount (Dr Prepaid, Cr Insurance Expense):',['₱150,000','₱70,000','₱80,000','₱140,000'],3,'Expense method: unexpired 2 of 3 years = 140,000.',3],
+['Flexie Company: Dec 31, 2021 assets ₱80,000, liabilities ₱20,000. 2022 net income ₱20,000; withdrawals ₱10,000; Dec 31, 2022 assets ₱100,000. Liabilities at Dec 31, 2022:',['₱20,000','₱80,000','₱60,000','₱30,000'],3,'Equity 60,000 + 20,000 − 10,000 = 70,000; liabilities 100,000 − 70,000 = 30,000.',1],
+['ABM Trading\'s unadjusted profit for 2025 is ₱500,000. Unrecorded items: accrued expenses 30,000; accrued income 40,000; deferred expenses (amount used) 20,000; deferred income (amount not earned) 25,000; doubtful accounts expense 5,000; depreciation 15,000; cost of sales 100,000. Adjusted net income:',['₱370,000','₱350,000','₱310,000','₱320,000'],0,'Key: 500,000 − 30,000 + 40,000 − 20,000 − 5,000 − 15,000 − 100,000 = 370,000. The key treats the unearned ₱25,000 as already sitting in a liability (no income effect). If it had been credited to revenue, the answer would be 345,000 (not an option).',3],
+['SOM Trading: December credit sales ₱700,000; Dec 1 receivables ₱50,000; sales returns ₱25,000; collections ₱515,000; write-offs ₱10,000. Receivables at Dec 31:',['₱200,000','₱225,000','₱210,000','₱750,000'],0,'50,000 + 700,000 − 25,000 − 515,000 − 10,000 = 200,000.',6],
+['Sales ₱150,000; gross margin rate 60%. Cost of goods sold:',['₱90,000','₱250,000','₱60,000','₱150,000'],2,'COGS = 40% of sales = 60,000.',7],
+['A medical-supplies retailer reports revenues ₱500,000 and total expenses ₱300,000 including depreciation ₱50,000. Which is true?',['Total stockholders\' equity equals ₱150,000','Total assets equal ₱150,000','Total dividends equal ₱200,000','Net income equals ₱200,000'],3,'500,000 − 300,000 = 200,000. Depreciation is already inside total expenses.',1],
+['In February, its first month, Solo Co.\'s owner invested ₱50,000 cash; cash revenues ₱16,000; expenses paid ₱21,000. Cash balance at Feb 28:',['₱45,000 debit','₱5,000 debit','₱55,000 debit','₱5,000 credit'],0,'50,000 + 16,000 − 21,000 = 45,000 debit.',2]
+]};
+
+// Practice Paper B: new questions, same format, topic mix and difficulty as the pre-final.
+function _rot(o,a,k){k=k%o.length;return [o.slice(k).concat(o.slice(0,k)),(a-k+o.length)%o.length]}
+const _B=[
+['Mendoza Clinic began the year with assets of ₱450,000 and liabilities of ₱170,000. During the year it earned revenues of ₱620,000, incurred expenses of ₱455,000, and the owner withdrew ₱60,000. By how much did the owner\'s capital change?',['₱105,000','₱165,000','₱280,000','₱385,000'],0,'Net income 165,000 − withdrawals 60,000 = +105,000.',1],
+['Which statement about depreciation is correct?',['Land is depreciated over its expected useful life','Depreciation begins when the asset is available for use','Depreciation stops whenever the asset is temporarily idle','Depreciation measures the fall in the asset\'s market value'],1,'PAS 16: from availability for use; idleness does not stop it; it is cost allocation, not valuation.',8],
+['Supplies on hand were ₱48,000 at the start of 2025; ₱215,000 of supplies were bought during the year; the year-end count shows ₱37,500. Supplies expense:',['₱225,500','₱215,000','₱263,000','₱177,500'],0,'48,000 + 215,000 − 37,500 = 225,500.',3],
+['Ramos Dental Clinic, 2025: service revenue 180,000; rent expense 24,000; salaries expense 60,000; utilities 9,600; depreciation 15,000; supplies expense 7,400; insurance expense 4,000; owner\'s drawings 20,000; prepaid insurance 8,000; accounts payable 18,000; equipment 150,000; cash 30,000. Net income:',['₱60,000','₱40,000','₱52,000','₱180,000'],0,'Expenses = 24,000 + 60,000 + 9,600 + 15,000 + 7,400 + 4,000 = 120,000; NI = 60,000. Drawings and prepaid insurance are not expenses.',1],
+['Santos Diagnostics: total revenue ₱240,000; total expenses including income tax ₱196,000; beginning capital ₱80,000; withdrawals ₱15,000. Ending capital:',['₱109,000','₱124,000','₱44,000','₱95,000'],0,'80,000 + 44,000 − 15,000 = 109,000.',1],
+['Which best describes accrued revenue?',['Cash received before it is earned','Revenue earned but not yet received or recorded','An expense paid in advance','Revenue earned and collected in the same period'],1,'Accrued revenue = earned, not yet collected or recorded (e.g. interest receivable).',3],
+['Dr. Ramos keeps cash-basis records. In 2025 she collected ₱1,240,000 from patients and paid ₱760,000 of expenses. Jan 1 / Dec 31: accounts receivable 180,000 / 245,000; unearned revenue 60,000 / 40,000; accrued liabilities 95,000 / 70,000; prepaid expenses 30,000 / 55,000. Accrual-basis net income:',['₱615,000','₱480,000','₱525,000','₱655,000'],0,'Revenue = 1,240,000 + 65,000 (A/R up) + 20,000 (unearned down) = 1,325,000. Expenses = 760,000 − 25,000 (accrued down: some cash paid last year\'s expense) − 25,000 (prepaid up) = 710,000. NI = 615,000.',3],
+['On Feb 1, 2025 Lim Imaging bought a machine for ₱720,000 and placed it in service on April 1. Freight ₱18,000; installation and testing ₱22,000; life 8 years; residual value ₱40,000; straight-line. 2025 depreciation:',['₱67,500','₱90,000','₱82,500','₱63,750'],0,'Cost 760,000; (760,000 − 40,000) ÷ 8 = 90,000 × 9/12 (April–December) = 67,500.',8],
+['Bayani Pharmacy earned revenue of ₱2,400,000 with expenses of ₱1,650,000 (excluding income tax). The tax rate is 25%. Net income after tax:',['₱562,500','₱750,000','₱187,500','₱1,800,000'],0,'Taxable income 750,000 − tax 187,500 = 562,500.',1],
+['Prepaid expenses are:',['Liabilities for services not yet received','Assets representing expenses paid in advance','Revenues collected in advance','Expenses incurred but not yet paid'],1,'They become expenses as they are used up.',3],
+['When are adjusting entries recorded?',['Whenever cash is received or paid','At the end of the period, before the financial statements are prepared','Only when an error is discovered','On the first day of the next period'],1,'Reversing entries are the ones made on day one; correcting entries when errors are found.',3],
+['Under FOB destination:',['The buyer owns the goods once they are shipped','The seller pays the freight and owns the goods until they reach the buyer','The buyer records the purchase on the shipping date','None of the answers are correct'],1,'Ownership passes at the destination.',7],
+['Leah Bakery bought an oven: price ₱380,000; delivery ₱12,000; installation ₱25,000; testing ₱6,000; repair of damage caused during installation ₱9,000; first-year maintenance contract ₱15,000. Amount capitalised:',['₱423,000','₱432,000','₱447,000','₱380,000'],0,'380,000 + 12,000 + 25,000 + 6,000 = 423,000. Repairing avoidable damage and future maintenance are expenses.',8],
+['Which is NOT part of the cost of land?',['Broker\'s commission on the purchase','Survey fees','Clearing and grading the land','Real property tax for the years after acquisition'],3,'Taxes after acquisition are a period expense; taxes in arrears assumed at purchase would be capitalised.',8],
+['When a plant asset is sold for less than its book value:',['A gain is recognised','A loss is recognised','No gain or loss is recognised','The difference is added to the cost of a new asset'],1,'Loss = book value − proceeds.',8],
+['Which is NOT a characteristic of adjusting entries?',['They always involve the Cash account','They affect at least one income-statement and one balance-sheet account','They are needed whenever statements are prepared','They may change reported net income'],0,'Adjusting entries never involve cash (bank-reconciliation items aside).',3],
+['Under the expense method, a prepaid expense is initially recorded:',['As an asset','As a liability','As an expense','As revenue'],2,'Expense method: Dr Expense, Cr Cash; the unused part is moved to an asset at year-end.',3,1],
+['Thirty-five percent of Cruz Enterprises\' total assets are financed by liabilities of ₱1,050,000. Owner\'s equity:',['₱1,950,000','₱3,000,000','₱682,500','₱1,050,000'],0,'Assets = 1,050,000 ÷ 35% = 3,000,000; equity = 1,950,000.',1],
+['The statement of financial position reports:',['Revenues and expenses for a period','Assets, liabilities and equity at a specific date','Cash receipts and payments for a period','Changes in owner\'s capital for a period'],1,'It is a snapshot at one date.',1],
+['On Jan 1, 2025 ABM Trading bought office equipment listed at ₱240,000 less a 10% trade discount. Life 6 years; residual value ₱18,000; straight-line. 2025 depreciation:',['₱33,000','₱37,000','₱36,000','₱40,000'],0,'(216,000 − 18,000) ÷ 6 = 33,000.',8],
+['On Nov 16, 2026 ABM Trading received a 60-day, 12% note for ₱180,000 (360-day year). Accrued interest at Dec 31, 2026:',['₱2,700','₱3,600','₱2,640','₱1,800'],0,'Nov 16–30 = 14 days + December 31 days = 45 days; 180,000 × 12% × 45/360 = 2,700.',6],
+['Luna Corporation, fiscal year: cash from customers ₱520,000; revenue recognised ₱610,000; cash paid for expenses ₱340,000; expenses incurred excluding depreciation ₱395,000; equipment bought for ₱120,000 cash on the first day (4-year life, no residual); bank loan proceeds ₱150,000. Accrual-basis net income:',['₱185,000','₱215,000','₱60,000','₱180,000'],0,'610,000 − 395,000 − 30,000 depreciation = 185,000.',3],
+['Tela Garments bought equipment for ₱360,000 on Oct 1, 2024 (8-year life, no residual, straight-line), but the whole cost was expensed. Effect on 2024 net income:',['Understated ₱348,750','Understated ₱360,000','Understated ₱11,250','Overstated ₱348,750'],0,'Correct depreciation 360,000 ÷ 8 × 3/12 = 11,250; expensed 360,000 → NI understated by 348,750.',8],
+['Kaya Office bought a printer: list price ₱85,000; trade discount 15%; purchase discount 2% (taken); delivery ₱1,800; set-up ₱2,500. Acquisition cost:',['₱75,105','₱72,250','₱76,550','₱70,805'],0,'85,000 × 85% = 72,250 × 98% = 70,805 + 1,800 + 2,500 = 75,105.',8],
+['Reyes Medical Center, first year: expenses ₱450,000; unrealised gain in other comprehensive income ₱80,000; retained earnings ₱0 at start and ₱260,000 at end (no dividends). Which is true?',['Revenues equal ₱710,000','Total comprehensive income equals ₱260,000','Total assets equal ₱710,000','Net income equals ₱340,000'],0,'Net income 260,000 = revenues − 450,000 → revenues 710,000; total comprehensive income 340,000.',10],
+['Which expenditure should be capitalised?',['Repainting a delivery van','A major overhaul that extends a machine\'s life by 3 years','Routine oil change','Replacing a broken light bulb'],1,'It extends useful life: a capital (extraordinary) expenditure.',8],
+['A buyer gets trade discounts of 25% and 10%. The invoice shows list price ₱400,000, freight ₱12,000, terms 2/10, n/30. The purchase is recorded (gross method) at:',['₱282,000','₱270,000','₱276,360','₱300,000'],0,'400,000 × 75% × 90% = 270,000 + 12,000 freight on the invoice = 282,000.',7],
+['During 2025 Ilaw Company had revenues of ₱520,000 and expenses of ₱385,000; the owner withdrew ₱25,000. Year-end liabilities ₱310,000; owner\'s equity at the start of the year ₱240,000. Total assets at year-end:',['₱660,000','₱550,000','₱685,000','₱375,000'],0,'Ending equity = 240,000 + 135,000 − 25,000 = 350,000; assets = 310,000 + 350,000 = 660,000.',1],
+['A fire destroyed a store\'s inventory on April 30. Data: beginning inventory ₱64,000; purchases ₱120,000; purchase returns ₱4,000; sales ₱160,000; sales returns ₱2,000; gross profit rate 30% of sales. Estimated inventory lost:',['₱69,400','₱68,000','₱110,600','₱180,000'],0,'Goods available 180,000; net sales 158,000 × 70% = COGS 110,600; inventory = 69,400.',7],
+['Which of the following is an internal user of accounting information?',['A bank considering a loan','The company\'s managers','The BIR','A supplier deciding on credit terms'],1,'Managers run the business from inside.',1],
+['Balances: cash 40,000; accounts receivable 75,000; inventory 110,000; prepaid rent 18,000; land held for investment 90,000; equipment (net) 160,000; patent 45,000. Total current assets:',['₱243,000','₱225,000','₱333,000','₱133,000'],0,'40,000 + 75,000 + 110,000 + 18,000 = 243,000.',4],
+['Tindahan Trading, October: sales 800,000; beginning inventory 70,000; purchases 520,000; purchase returns 12,000; freight-in 8,000; cost of sales 498,000. Ending inventory:',['₱88,000','₱80,000','₱96,000','₱100,000'],0,'Goods available = 70,000 + 520,000 − 12,000 + 8,000 = 586,000; − 498,000 = 88,000.',7],
+['Galing Clinic: Jan 1 assets ₱900,000, liabilities ₱350,000; Dec 31 assets ₱1,250,000, liabilities ₱420,000. The owner withdrew ₱80,000 cash and ₱10,000 of inventory, and invested ₱100,000 cash plus a car that cost ₱200,000 with a fair value of ₱150,000. Net income:',['₱120,000','₱70,000','₱30,000','₱280,000'],0,'Equity rose 830,000 − 550,000 = 280,000 = NI + 250,000 − 90,000 → NI = 120,000. The car is measured at fair value.',1],
+['On July 1, 2025 a company paid ₱96,000 for a 2-year insurance policy, recorded as Insurance Expense. Dec 31, 2025 adjusting amount (Dr Prepaid Insurance, Cr Insurance Expense):',['₱72,000','₱24,000','₱48,000','₱96,000'],0,'Unexpired 18 of 24 months = 72,000.',3],
+['Agos Company: Dec 31, 2024 assets ₱240,000, liabilities ₱90,000. 2025: net income ₱55,000, withdrawals ₱20,000, additional investment ₱30,000; Dec 31, 2025 assets ₱330,000. Liabilities at Dec 31, 2025:',['₱115,000','₱90,000','₱145,000','₱215,000'],0,'Equity 150,000 + 55,000 − 20,000 + 30,000 = 215,000; liabilities 330,000 − 215,000 = 115,000.',1],
+['Unadjusted profit is ₱820,000. Unrecorded items: accrued expenses 45,000; accrued income 30,000; prepaid expense used up (recorded as an asset) 25,000; unearned income now earned (recorded as a liability) 40,000; doubtful accounts 12,000; depreciation 38,000. Adjusted net income:',['₱770,000','₱690,000','₱850,000','₱730,000'],0,'820,000 − 45,000 + 30,000 − 25,000 + 40,000 − 12,000 − 38,000 = 770,000.',3],
+['Mabuhay Supply: November credit sales ₱920,000; Nov 1 receivables ₱140,000; sales returns ₱36,000; sales discounts ₱9,000; collections ₱760,000; write-offs ₱15,000. Receivables at Nov 30:',['₱240,000','₱249,000','₱255,000','₱224,000'],0,'140,000 + 920,000 − 36,000 − 9,000 − 760,000 − 15,000 = 240,000.',6],
+['Sales ₱360,000 and cost of goods sold ₱216,000. Gross margin rate:',['40%','60%','66.7%','150%'],0,'Gross margin 144,000 ÷ 360,000 = 40%.',7],
+['A retailer reports revenues ₱820,000 and total expenses ₱610,000, including depreciation ₱70,000. Which is true?',['Net income equals ₱210,000','Net income equals ₱280,000','Total assets equal ₱210,000','Cash from operations equals ₱210,000'],0,'820,000 − 610,000. Depreciation is already in total expenses (operating cash would be higher, about 280,000 before working-capital changes).',1],
+['In its first month, the owner of Hiraya Co. invested ₱80,000 cash; cash revenues were ₱34,000; expenses paid ₱27,000; equipment bought for cash ₱30,000. Cash balance at month-end:',['₱57,000 debit','₱87,000 debit','₱7,000 debit','₱23,000 credit'],0,'80,000 + 34,000 − 27,000 − 30,000 = 57,000 debit.',2]
+];
+const PAPERB={id:'practice-b',key:'exam-practice-b',title:'Practice Paper B',minutes:120,
+sub:'A new 40-question paper in the same format, length, topic mix and difficulty as the pre-final. 2 hours · 98.5 points.',
+note:'All questions are new; numbers and names are invented for practice.',
+mcq:_B.map((q,i)=>{const [o,a]=_rot(q[1],q[2],(i*7+3)%4);return [q[0],o,a,q[3],q[4],q[5]]})};
+
 {
 /* ================= data prep ================= */
 const BOX={tip:['Exam Tip','!'],ex:['Example','E'],case:['Case in Point','C'],warn:['Watch Out','!'],deep:['Going Deeper','+'],ph:['Philippine Angle','P'],fix:['Slide Check','✓'],kt:['Key Terms','K'],vid:['From the Lecture Video','▶']};
@@ -1865,7 +1961,7 @@ function applyTheme(t){root.setAttribute('data-theme',t);const b=$('#tbtn');b.te
 $('#tbtn').onclick=()=>{const t=curTheme()==='dark'?'light':'dark';applyTheme(t);store.set('theme',t)};
 function buildMenu(){
   const cid=CUR?.ch?.n;
-  $('#menu').innerHTML=`<div class="mx"><a href="#bank">Question bank</a><a href="#final">Final exam</a></div>`+CH.map(ch=>`<details ${ch.n===cid?'open':''}><summary><b style="background:${ch.color}">${ch.n}</b>${esc(ch.title)}</summary>`+
+  $('#menu').innerHTML=`<div class="mx"><a href="#bank">Question bank</a><a href="#final">Mock final</a><a href="#prefinal">Pre-final (course)</a><a href="#practice-b">Practice Paper B</a></div>`+CH.map(ch=>`<details ${ch.n===cid?'open':''}><summary><b style="background:${ch.color}">${ch.n}</b>${esc(ch.title)}</summary>`+
     ch.pages.map(p=>`<a href="#${p.id}" data-id="${p.id}" class="${CUR&&p.id===CUR.id?'cur':''}"><span class="tick">${visited.has(p.id)?'✓':''}</span>${esc(p.label)}</a>`).join('')+'</details>').join('');
 }
 function refreshTicks(){for(const a of $$('[data-id]')){const t=$('.tick',a);if(t)t.textContent=visited.has(a.dataset.id)?'✓':''}}
@@ -1875,7 +1971,7 @@ $('#pbtn').onclick=e=>{e.stopPropagation();const m=$('#pmenu');const o=m.hidden;
 document.addEventListener('click',e=>{if(!e.target.closest('.pop'))closePops();else if(e.target.closest('#menu a'))closePops()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePops();hideTip()}
   if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;
-  if(['bank','final'].includes(location.hash.slice(1)))return;
+  if(['bank','final','prefinal','practice-b'].includes(location.hash.slice(1)))return;
   if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
 function go(d){if(!CUR){if(d>0)location.hash=SEQ[0].id;return}const n=SEQ[CUR.idx+d];if(n)location.hash=n.id}
@@ -1917,7 +2013,7 @@ function homeHTML(){
   const tot=SEQ.filter(p=>p.type!=='open').length,done=SEQ.filter(p=>p.type!=='open'&&visited.has(p.id)).length;
   return `<div class="hero"><h1>Financial Accounting, explained from scratch</h1><p>Ten textbook chapters built from your lecture decks — every term explained in plain English, every slide example worked step by step, with practice at the end of each chapter.</p>
   <div class="stats"><div><b>${done} / ${tot}</b>pages read</div><div><b>${CH.reduce((a,c)=>a+c.lessons.length,0)}</b>lessons</div><div><b>${CH.reduce((a,c)=>a+c.mcq.length,0)}</b>practice questions</div></div></div>
-  <div class="xband"><a class="xcard" href="#bank"><b>Question bank</b><span>${BANK.length} multiple-choice questions, filter by chapter and Easy / Medium / Hard, instant feedback.</span></a><a class="xcard" href="#final"><b>Final exam</b><span>2-hour timed mock final · 30% MCQ, 40% short cases, 30% integrated case${exState()&&!exState().done?' · <em>in progress</em>':exState()&&exState().done?` · last score ${exState().score}/100`:''}</span></a></div>
+  <div class="xband"><a class="xcard" href="#bank"><b>Question bank</b><span>${BANK.length} multiple-choice questions, filter by chapter and Easy / Medium / Hard, instant feedback.</span></a>${Object.values(PAPERS).map(p=>{const st=stateOf(p);return `<a class="xcard" href="#${p.id}"><b>${esc(p.title)}</b><span>${p===EXAM?'2-hour timed mock final · 30% MCQ, 40% short cases, 30% integrated case':p.id==='prefinal'?'The course\'s 40-question pre-final · 2 hours · 98.5 pts':'New 40-question paper in the pre-final format · 2 hours · 98.5 pts'}${st&&!st.done?' · <em>in progress</em>':st&&st.done?` · last score ${st.score}/${st.total||100}`:''}</span></a>`}).join('')}</div>
   <div class="grid">${CH.map(ch=>{const [d,t]=chProgress(ch);const b=best[ch.n];return `<a class="card" href="#c${ch.n}" style="--c:${ch.color}"><div class="top"><b>${ch.n}</b><span>${esc(ch.title)}</span></div><div class="bot"><p>${esc(ch.hook)}</p><div class="meter" role="img" aria-label="${d} of ${t} pages read"><i style="width:${Math.round(d/t*100)}%"></i></div><div class="row"><span>${d}/${t} pages read</span><span>${b!=null?`Quiz best ${b}/${ch.mcq.length}`:`${ch.lessons.length} lessons`}</span></div></div></a>`}).join('')}</div>`;
 }
 /* ================= glossary underline + popups ================= */
@@ -1968,7 +2064,7 @@ function route(force){
   const h=location.hash.slice(1);const p=BYID[h];
   if(io){io.disconnect();io=null}
   clearInterval(exTimer);
-  if(h==='bank'||h==='final'){CUR=null;renderedChapter=null;setAccent(null);document.title=h==='bank'?'Question bank':'Final exam';layout.classList.remove('has-side');side.innerHTML='';
+  if(h==='bank'||PAPERS[h]){if(PAPERS[h])PAPER=PAPERS[h];CUR=null;renderedChapter=null;setAccent(null);document.title=h==='bank'?'Question bank':PAPER.title;layout.classList.remove('has-side');side.innerHTML='';
     main.innerHTML=`<div class="page wide noterm">${h==='bank'?bankHTML():''}</div>`;if(h==='bank')wireBank();else renderExam();updNav();scrollTo(0,0);return}
   if(!p){CUR=null;renderedChapter=null;setAccent(null);layout.classList.remove('has-side');side.innerHTML='';main.innerHTML=homeHTML();updNav();scrollTo(0,0);return}
   CUR=p;setAccent(p.ch);layout.classList.add('has-side');
@@ -2019,69 +2115,87 @@ function renderBank(){
     for(const o of $$('.o',q))o.onclick=()=>{if(b.id in ans)return;const j=+o.dataset.o;ans[b.id]=j===b.a;for(const x of $$('.o',q)){x.disabled=true;if(+x.dataset.o===b.a)x.classList.add('ok')}if(j!==b.a)o.classList.add('no');const fb=$('.fb',q);fb.hidden=false;fb.innerHTML=`<b class="sans">${j===b.a?'Correct.':'Not quite — the answer is '+String.fromCharCode(65+b.a)+'.'}</b> ${b.x}`;upd()}}
   upd();
 }
-/* ================= final exam ================= */
+/* ================= exams (mock final + MCQ practice papers) ================= */
 let exTimer=null;
-function exState(){return store.get('exam',null)}
-function exSave(st){store.set('exam',st)}
-const exParts=()=>{const L=[];EXAM.short.forEach((c,i)=>c.parts.forEach((p,j)=>L.push({k:`s${i}p${j}`,sec:'short',ci:i,p})));EXAM.full.parts.forEach((p,j)=>L.push({k:`fp${j}`,sec:'full',p}));return L};
+Object.assign(EXAM,{id:'final',key:'exam',title:'Mock final exam'});
+const PAPERS={final:EXAM,prefinal:PREFINAL,'practice-b':PAPERB};
+let PAPER=EXAM;
+const qPts=q=>q[5]!=null?q[5]:(PAPER.mcqPts||2.5);
+const stateOf=p=>store.get(p.key,null);
+function exState(){return store.get(PAPER.key,null)}
+function exSave(st){store.set(PAPER.key,st)}
+const exParts=()=>{const L=[];(PAPER.short||[]).forEach((c,i)=>c.parts.forEach((p,j)=>L.push({k:`s${i}p${j}`,sec:'short',ci:i,p})));if(PAPER.full)PAPER.full.parts.forEach((p,j)=>L.push({k:`fp${j}`,sec:'full',p}));return L};
+const mcqTotal=()=>PAPER.mcq.reduce((a,q)=>a+qPts(q),0);
+const sumPts=L=>L.reduce((a,x)=>a+x.p[3],0);
+const paperTotal=()=>mcqTotal()+sumPts(exParts());
 function pnum(v){if(v==null)return null;let s=String(v).trim();if(!s)return null;const neg=/^\(.*\)$/.test(s)||/^-/.test(s);s=s.replace(/[₱,\s%()\-]/g,'');if(!s)return null;const n=parseFloat(s);return isNaN(n)?null:(neg?-n:n)}
 const mmss=ms=>{const t=Math.max(0,Math.round(ms/1000));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
+const r1=x=>Math.round(x*10)/10;
 function renderExam(){
   const st=exState();const pg=$('.page',main);
   if(st&&!st.done&&Date.now()>=st.end){gradeExam(true);return}
-  if(!st){pg.innerHTML=examIntro();$('#exStart').onclick=()=>{exSave({start:Date.now(),end:Date.now()+EXAM.minutes*60000,m:{},v:{},w:{},done:false});renderExam()};return}
-  if(st.done){pg.innerHTML=examResults(st);$('#exAgain').onclick=()=>{const b=$('#exAgainC');b.hidden=!b.hidden};$('#exAgainYes').onclick=()=>{store.set('exam',null);try{localStorage.removeItem('fa-exam')}catch(e){};renderExam()};return}
+  if(!st){pg.innerHTML=examIntro();$('#exStart').onclick=()=>{exSave({start:Date.now(),end:Date.now()+PAPER.minutes*60000,m:{},v:{},w:{},done:false});renderExam()};return}
+  if(st.done){pg.innerHTML=examResults(st);$('#exAgain').onclick=()=>{const b=$('#exAgainC');b.hidden=!b.hidden};$('#exAgainYes').onclick=()=>{try{localStorage.removeItem('fa-'+PAPER.key)}catch(e){};renderExam()};return}
   pg.innerHTML=examForm(st);wireExam();
 }
-function examIntro(){const n=EXAM.mcq.length;return `<h1 class="lt">Final exam</h1><p class="lead">A 2-hour mock final covering all ten chapters, pitched at the level of your pre- and post-midterm exams.</p>
-  ${tbl(['Part','Content','Points'],[['I. Multiple choice',`${n} questions × ${EXAM.mcqPts} pts`,`${n*EXAM.mcqPts} (30%)`],['II. Short cases',`${EXAM.short.length} cases × 10 pts: ${EXAM.short.map(c=>c.t.toLowerCase()).join(', ')}`,'40 (40%)'],['III. Full case','One integrated case: adjustments, statements and ratios','30 (30%)'],['Total','','100']],{num:[2],tot:true})}
-  <div class="box tip"><div class="bh"><i>!</i>How it works</div><ul><li>The 2-hour timer starts when you press Start and keeps running if you leave this page or close the browser. When it reaches zero, the exam is submitted automatically.</li><li>Written parts: type the final figure for each part (commas and ₱ are fine). There is a working-space box for each case — it isn't marked.</li><li>Answers are saved in this browser as you go. After you submit you get your score, the correct answers and full worked solutions.</li><li>Use a calculator and your PDF notes, as in an open-book exam.</li></ul></div>
-  <button class="start" id="exStart">Start exam — 2:00:00</button>`}
+const paperLinks=()=>`<p class="sans" style="font-size:14px">Other papers: ${Object.values(PAPERS).filter(p=>p!==PAPER).map(p=>`<a href="#${p.id}">${esc(p.title)}</a>`).join(' · ')}</p>`;
+function examIntro(){
+  const n=PAPER.mcq.length,mt=mcqTotal(),tot=paperTotal();
+  const rows=PAPER.short?[['I. Multiple choice',`${n} questions × ${PAPER.mcqPts} pts`,`${mt} (30%)`],['II. Short cases',`${PAPER.short.length} cases × 10 pts: ${PAPER.short.map(c=>c.t.toLowerCase()).join(', ')}`,'40 (40%)'],['III. Full case','One integrated case: adjustments, statements and ratios','30 (30%)'],['Total','',String(tot)]]
+    :[['Multiple choice',`${n} questions — ${PAPER.mcq.filter(q=>q[5]==null).length} × 2.5 pts${PAPER.mcq.some(q=>q[5]!=null)?' and '+PAPER.mcq.filter(q=>q[5]!=null).length+' × '+PAPER.mcq.find(q=>q[5]!=null)[5]+' pt':''}`,String(mt)],['Total','',String(tot)]];
+  return `<h1 class="lt">${esc(PAPER.title)}</h1><p class="lead">${PAPER.sub||'A 2-hour mock final covering all ten chapters, pitched at the level of your pre- and post-midterm exams.'}</p>
+  ${tbl(['Part','Content','Points'],rows,{num:[2],tot:true})}
+  ${PAPER.note?`<div class="box fix"><div class="bh"><i>✓</i>About this paper</div><p>${PAPER.note}</p></div>`:''}
+  <div class="box tip"><div class="bh"><i>!</i>How it works</div><ul><li>The ${PAPER.minutes/60}-hour timer starts when you press Start and keeps running if you leave this page or close the browser. When it reaches zero, the paper is submitted automatically.</li>${PAPER.short?'<li>Written parts: type the final figure for each part (commas and ₱ are fine). The working-space boxes are not marked.</li>':''}<li>Answers are saved in this browser as you go. After you submit you get your score, the correct answers and explanations.</li><li>Use a calculator and your PDF notes, as in an open-book exam.</li></ul></div>
+  <button class="start" id="exStart">Start — ${mmss(PAPER.minutes*60000)}</button>${paperLinks()}`}
 function examForm(st){
   const num=(k,lab,pts)=>`<label class="np"><span>${lab} <small>(${pts} pts)</small></span><input class="num" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(st.v[k]||'')}"></label>`;
-  return `<div class="exbar" role="timer"><span>Time left <b id="exT">${mmss(st.end-Date.now())}</b></span><span id="exA"></span><button class="bbtn" id="exSub">Submit exam</button></div>
+  const mixed=PAPER.mcq.some(q=>q[5]!=null);
+  return `<div class="exbar" role="timer"><span>Time left <b id="exT">${mmss(st.end-Date.now())}</b></span><span id="exA"></span><button class="bbtn" id="exSub">Submit</button></div>
   <div id="exConf" class="box warn" hidden><div class="bh"><i>!</i>Submit now?</div><p id="exConfT"></p><p><button class="bbtn" id="exYes">Yes, submit</button> <button class="bbtn" id="exNo">Keep working</button></p></div>
-  <h1 class="lt">Final exam</h1>
-  <h2>Part I — Multiple choice (30 points)</h2><p class="sans" style="color:var(--mut)">${EXAM.mcqPts} points each. No feedback until you submit.</p>
-  ${EXAM.mcq.map((m,i)=>`<div class="mcq" data-q="${i}"><div class="q">${i+1}. ${m[0]}</div>${m[1].map((o,j)=>`<button class="o${st.m[i]===j?' sel':''}" data-o="${j}" aria-pressed="${st.m[i]===j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div>`).join('')}
-  <h2>Part II — Short cases (40 points)</h2>
-  ${EXAM.short.map((c,i)=>`<div class="case-q"><h3>Case ${i+1}: ${c.t} <small>(10 pts)</small></h3>${c.intro}<div class="nps">${c.parts.map((p,j)=>num(`s${i}p${j}`,`(${String.fromCharCode(97+j)}) ${p[0]}`,p[3])).join('')}</div><textarea data-w="s${i}" placeholder="Working space (not marked)">${esc(st.w['s'+i]||'')}</textarea></div>`).join('')}
-  <h2>Part III — Full case (30 points)</h2>
-  <div class="case-q"><h3>${EXAM.full.t}</h3>${EXAM.full.intro}<p><b>Required:</b> compute the following.</p><div class="nps">${EXAM.full.parts.map((p,j)=>num(`fp${j}`,`(${j+1}) ${p[0]}`,p[3])).join('')}</div><textarea data-w="f" placeholder="Working space (not marked)">${esc(st.w.f||'')}</textarea></div>
-  <p><button class="start" id="exSub2">Submit exam</button></p>`}
+  <h1 class="lt">${esc(PAPER.title)}</h1>
+  <h2>${PAPER.short?'Part I — ':''}Multiple choice (${mcqTotal()} points)</h2><p class="sans" style="color:var(--mut)">${mixed?'Points are shown on each question.':PAPER.mcqPts+' points each.'} No feedback until you submit.</p>
+  ${PAPER.mcq.map((m,i)=>`<div class="mcq" data-q="${i}"><div class="q">${i+1}. ${m[0]}${mixed?` <small class="sans" style="color:var(--mut)">(${qPts(m)} pt${qPts(m)===1?'':'s'})</small>`:''}</div>${m[1].map((o,j)=>`<button class="o${st.m[i]===j?' sel':''}" data-o="${j}" aria-pressed="${st.m[i]===j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div>`).join('')}
+  ${PAPER.short?`<h2>Part II — Short cases (40 points)</h2>
+  ${PAPER.short.map((c,i)=>`<div class="case-q"><h3>Case ${i+1}: ${c.t} <small>(10 pts)</small></h3>${c.intro}<div class="nps">${c.parts.map((p,j)=>num(`s${i}p${j}`,`(${String.fromCharCode(97+j)}) ${p[0]}`,p[3])).join('')}</div><textarea data-w="s${i}" placeholder="Working space (not marked)">${esc(st.w['s'+i]||'')}</textarea></div>`).join('')}`:''}
+  ${PAPER.full?`<h2>Part III — Full case (30 points)</h2>
+  <div class="case-q"><h3>${PAPER.full.t}</h3>${PAPER.full.intro}<p><b>Required:</b> compute the following.</p><div class="nps">${PAPER.full.parts.map((p,j)=>num(`fp${j}`,`(${j+1}) ${p[0]}`,p[3])).join('')}</div><textarea data-w="f" placeholder="Working space (not marked)">${esc(st.w.f||'')}</textarea></div>`:''}
+  <p><button class="start" id="exSub2">Submit</button></p>`}
 function wireExam(){
-  const st=exState();
-  const cnt=()=>{const s=exState();const nm=Object.keys(s.m).length,nv=exParts().filter(x=>pnum(s.v[x.k])!=null).length;return [nm,nv,EXAM.mcq.length,exParts().length]};
-  const updA=()=>{const [a,b,c,d]=cnt();$('#exA').textContent=`Answered: MCQ ${a}/${c} · written ${b}/${d}`};
+  const cnt=()=>{const s=exState();const nm=Object.keys(s.m).length,nv=exParts().filter(x=>pnum(s.v[x.k])!=null).length;return [nm,nv,PAPER.mcq.length,exParts().length]};
+  const updA=()=>{const [a,b,c,d]=cnt();$('#exA').textContent=`Answered: MCQ ${a}/${c}`+(d?` · written ${b}/${d}`:'')};
   for(const q of $$('.mcq[data-q]',main))for(const o of $$('.o',q))o.onclick=()=>{const s=exState();s.m[+q.dataset.q]=+o.dataset.o;exSave(s);for(const x of $$('.o',q)){x.classList.toggle('sel',x===o);x.setAttribute('aria-pressed',x===o)}updA()};
   for(const i of $$('input.num',main))i.oninput=()=>{const s=exState();s.v[i.dataset.k]=i.value;exSave(s);updA()};
   for(const t of $$('textarea[data-w]',main))t.oninput=()=>{const s=exState();s.w[t.dataset.w]=t.value;exSave(s)};
-  const ask=()=>{const [a,b,c,d]=cnt();$('#exConfT').textContent=(a<c||b<d)?`You have ${c-a} unanswered MCQ and ${d-b} unanswered written parts. Submitting ends the exam.`:'All questions answered. Submitting ends the exam.';$('#exConf').hidden=false;$('#exConf').scrollIntoView({block:'center'})};
+  const ask=()=>{const [a,b,c,d]=cnt();$('#exConfT').textContent=(a<c||b<d)?`You have ${c-a} unanswered multiple-choice question${c-a===1?'':'s'}${d?` and ${d-b} unanswered written part${d-b===1?'':'s'}`:''}. Submitting ends the attempt.`:'All questions answered. Submitting ends the attempt.';$('#exConf').hidden=false;$('#exConf').scrollIntoView({block:'center'})};
   $('#exSub').onclick=ask;$('#exSub2').onclick=ask;$('#exNo').onclick=()=>$('#exConf').hidden=true;$('#exYes').onclick=()=>gradeExam(false);
   updA();
-  const tick=()=>{const left=exState().end-Date.now();const el=$('#exT');if(!el){clearInterval(exTimer);return}el.textContent=mmss(left);$('.exbar').classList.toggle('low',left<600000);if(left<=0){clearInterval(exTimer);gradeExam(true)}};
+  const tick=()=>{const s=exState();const el=$('#exT');if(!el||!s){clearInterval(exTimer);return}const left=s.end-Date.now();el.textContent=mmss(left);$('.exbar').classList.toggle('low',left<600000);if(left<=0){clearInterval(exTimer);gradeExam(true)}};
   clearInterval(exTimer);exTimer=setInterval(tick,1000);tick();
 }
 function gradeExam(auto){
   clearInterval(exTimer);const st=exState();if(!st)return;
-  let m=0;EXAM.mcq.forEach((q,i)=>{if(st.m[i]===q[2])m+=EXAM.mcqPts});
+  let m=0;PAPER.mcq.forEach((q,i)=>{if(st.m[i]===q[2])m+=qPts(q)});
   let s=0,f=0;for(const x of exParts()){const v=pnum(st.v[x.k]);const ok=v!=null&&Math.abs(v-x.p[1])<=x.p[2]+1e-9;if(ok){if(x.sec==='short')s+=x.p[3];else f+=x.p[3]}}
-  Object.assign(st,{done:true,auto,mScore:m,sScore:s,fScore:f,score:Math.round((m+s+f)*10)/10,used:Math.min(Date.now(),st.end)-st.start});exSave(st);
-  if(location.hash==='#final')renderExam();scrollTo(0,0);toast(auto?'Time is up — your exam was submitted.':'Exam submitted.');
+  Object.assign(st,{done:true,auto,mScore:r1(m),sScore:s,fScore:f,score:r1(m+s+f),total:paperTotal(),used:Math.min(Date.now(),st.end)-st.start});exSave(st);
+  if(location.hash==='#'+PAPER.id)renderExam();scrollTo(0,0);toast(auto?'Time is up — your paper was submitted.':'Paper submitted.');
 }
 function examResults(st){
+  const tot=paperTotal(),pct=st.score/tot*100;
   const row=(lab,k,p)=>{const v=pnum(st.v[k]);const ok=v!=null&&Math.abs(v-p[1])<=p[2]+1e-9;return `<tr class="${ok?'rok':'rno'}"><td>${lab}</td><td class="n">${st.v[k]?esc(st.v[k]):'—'}</td><td class="n">${fm(p[1])}</td><td class="n">${ok?p[3]:0} / ${p[3]}</td></tr>`};
-  const grade=st.score>=90?'Excellent':st.score>=75?'Good — passing comfortably':st.score>=60?'Passing — review the parts you missed':'Below passing — work through the solutions and retake';
-  return `<h1 class="lt">Final exam — results</h1>
-  <div class="result"><div class="big">${st.score}<small>/100</small></div><div><b>${grade}</b><br><span class="sans">Part I ${st.mScore}/30 · Part II ${st.sScore}/40 · Part III ${st.fScore}/30 · time used ${mmss(st.used)}${st.auto?' (auto-submitted)':''}</span></div></div>
-  <p><button class="bbtn" id="exAgain">Retake exam</button></p><div id="exAgainC" class="box warn" hidden><div class="bh"><i>!</i>Retake?</div><p>This clears your answers and this result, and starts a fresh 2-hour attempt.</p><p><button class="bbtn" id="exAgainYes">Yes, clear and retake</button></p></div>
-  <h2>Part I — Multiple choice</h2>
-  ${EXAM.mcq.map((q,i)=>{const a=st.m[i];return `<div class="mcq"><div class="qmeta"><span style="color:${CH[q[4]-1].color}">Ch ${q[4]}</span><span>${a===q[2]?'✓ '+EXAM.mcqPts+' pts':'✗ 0 pts'}</span></div><div class="q">${i+1}. ${q[0]}</div>${q[1].map((o,j)=>`<button class="o${j===q[2]?' ok':j===a?' no':''}" disabled>${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="fb">${a==null?'<b class="sans">Not answered.</b> ':''}${q[3]}</div></div>`}).join('')}
-  <h2>Part II — Short cases</h2>
-  ${EXAM.short.map((c,i)=>`<div class="case-q"><h3>Case ${i+1}: ${c.t}</h3><table><thead><tr><th>Part</th><th class="n">Your answer</th><th class="n">Correct</th><th class="n">Points</th></tr></thead><tbody>${c.parts.map((p,j)=>row(`(${String.fromCharCode(97+j)}) ${p[0]}`,`s${i}p${j}`,p)).join('')}</tbody></table><details><summary>Worked solution</summary><div class="ans">${c.sol()}</div></details></div>`).join('')}
-  <h2>Part III — Full case</h2>
-  <div class="case-q"><h3>${EXAM.full.t}</h3><table><thead><tr><th>Part</th><th class="n">Your answer</th><th class="n">Correct</th><th class="n">Points</th></tr></thead><tbody>${EXAM.full.parts.map((p,j)=>row(`(${j+1}) ${p[0]}`,`fp${j}`,p)).join('')}</tbody></table><details open><summary>Worked solution</summary><div class="ans">${EXAM.full.sol()}</div></details></div>`}
-
+  const grade=pct>=90?'Excellent':pct>=75?'Good — passing comfortably':pct>=60?'Passing — review the items you missed':'Below passing — work through the explanations and retake';
+  const ch=q=>q[4]&&CH[q[4]-1]?`<span style="color:${CH[q[4]-1].color}">Ch ${q[4]} · ${esc(CH[q[4]-1].title)}</span>`:'<span></span>';
+  const parts=PAPER.short?`Part I ${st.mScore}/${mcqTotal()} · Part II ${st.sScore}/40 · Part III ${st.fScore}/30 · `:`${PAPER.mcq.filter((q,i)=>st.m[i]===q[2]).length} of ${PAPER.mcq.length} correct · `;
+  return `<h1 class="lt">${esc(PAPER.title)} — results</h1>
+  <div class="result"><div class="big">${st.score}<small>/${tot}</small></div><div><b>${grade}</b> (${r1(pct)}%)<br><span class="sans">${parts}time used ${mmss(st.used)}${st.auto?' (auto-submitted)':''}</span></div></div>
+  <p><button class="bbtn" id="exAgain">Retake</button></p><div id="exAgainC" class="box warn" hidden><div class="bh"><i>!</i>Retake?</div><p>This clears your answers and this result, and starts a fresh ${PAPER.minutes/60}-hour attempt.</p><p><button class="bbtn" id="exAgainYes">Yes, clear and retake</button></p></div>
+  ${paperLinks()}
+  <h2>${PAPER.short?'Part I — ':''}Multiple choice</h2>
+  ${PAPER.mcq.map((q,i)=>{const a=st.m[i];return `<div class="mcq"><div class="qmeta">${ch(q)}<span>${a===q[2]?'✓ '+qPts(q)+' pts':'✗ 0 pts'}</span></div><div class="q">${i+1}. ${q[0]}</div>${q[1].map((o,j)=>`<button class="o${j===q[2]?' ok':j===a?' no':''}" disabled>${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="fb">${a==null?'<b class="sans">Not answered.</b> ':''}${q[3]}</div></div>`}).join('')}
+  ${PAPER.short?`<h2>Part II — Short cases</h2>
+  ${PAPER.short.map((c,i)=>`<div class="case-q"><h3>Case ${i+1}: ${c.t}</h3><table><thead><tr><th>Part</th><th class="n">Your answer</th><th class="n">Correct</th><th class="n">Points</th></tr></thead><tbody>${c.parts.map((p,j)=>row(`(${String.fromCharCode(97+j)}) ${p[0]}`,`s${i}p${j}`,p)).join('')}</tbody></table><details><summary>Worked solution</summary><div class="ans">${c.sol()}</div></details></div>`).join('')}`:''}
+  ${PAPER.full?`<h2>Part III — Full case</h2>
+  <div class="case-q"><h3>${PAPER.full.t}</h3><table><thead><tr><th>Part</th><th class="n">Your answer</th><th class="n">Correct</th><th class="n">Points</th></tr></thead><tbody>${PAPER.full.parts.map((p,j)=>row(`(${j+1}) ${p[0]}`,`fp${j}`,p)).join('')}</tbody></table><details open><summary>Worked solution</summary><div class="ans">${PAPER.full.sol()}</div></details></div>`:''}`}
 addEventListener('hashchange',()=>route());
 /* ================= toast ================= */
 let tt;function toast(m,ms=3500){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)}

@@ -63,7 +63,7 @@ function applyTheme(t){root.setAttribute('data-theme',t);const b=$('#tbtn');b.te
 $('#tbtn').onclick=()=>{const t=curTheme()==='dark'?'light':'dark';applyTheme(t);store.set('theme',t)};
 function buildMenu(){
   const cid=CUR?.ch?.n;
-  $('#menu').innerHTML=`<div class="mx"><a href="#bank">Question bank</a><a href="#final">Final exam</a></div>`+CH.map(ch=>`<details ${ch.n===cid?'open':''}><summary><b style="background:${ch.color}">${ch.n}</b>${esc(ch.title)}</summary>`+
+  $('#menu').innerHTML=`<div class="mx"><a href="#bank">Question bank</a><a href="#final">Mock final</a><a href="#prefinal">Pre-final (course)</a><a href="#practice-b">Practice Paper B</a></div>`+CH.map(ch=>`<details ${ch.n===cid?'open':''}><summary><b style="background:${ch.color}">${ch.n}</b>${esc(ch.title)}</summary>`+
     ch.pages.map(p=>`<a href="#${p.id}" data-id="${p.id}" class="${CUR&&p.id===CUR.id?'cur':''}"><span class="tick">${visited.has(p.id)?'✓':''}</span>${esc(p.label)}</a>`).join('')+'</details>').join('');
 }
 function refreshTicks(){for(const a of $$('[data-id]')){const t=$('.tick',a);if(t)t.textContent=visited.has(a.dataset.id)?'✓':''}}
@@ -73,7 +73,7 @@ $('#pbtn').onclick=e=>{e.stopPropagation();const m=$('#pmenu');const o=m.hidden;
 document.addEventListener('click',e=>{if(!e.target.closest('.pop'))closePops();else if(e.target.closest('#menu a'))closePops()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePops();hideTip()}
   if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('input,textarea,select,[contenteditable]'))return;
-  if(['bank','final'].includes(location.hash.slice(1)))return;
+  if(['bank','final','prefinal','practice-b'].includes(location.hash.slice(1)))return;
   if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
 $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
 function go(d){if(!CUR){if(d>0)location.hash=SEQ[0].id;return}const n=SEQ[CUR.idx+d];if(n)location.hash=n.id}
@@ -115,7 +115,7 @@ function homeHTML(){
   const tot=SEQ.filter(p=>p.type!=='open').length,done=SEQ.filter(p=>p.type!=='open'&&visited.has(p.id)).length;
   return `<div class="hero"><h1>Financial Accounting, explained from scratch</h1><p>Ten textbook chapters built from your lecture decks — every term explained in plain English, every slide example worked step by step, with practice at the end of each chapter.</p>
   <div class="stats"><div><b>${done} / ${tot}</b>pages read</div><div><b>${CH.reduce((a,c)=>a+c.lessons.length,0)}</b>lessons</div><div><b>${CH.reduce((a,c)=>a+c.mcq.length,0)}</b>practice questions</div></div></div>
-  <div class="xband"><a class="xcard" href="#bank"><b>Question bank</b><span>${BANK.length} multiple-choice questions, filter by chapter and Easy / Medium / Hard, instant feedback.</span></a><a class="xcard" href="#final"><b>Final exam</b><span>2-hour timed mock final · 30% MCQ, 40% short cases, 30% integrated case${exState()&&!exState().done?' · <em>in progress</em>':exState()&&exState().done?` · last score ${exState().score}/100`:''}</span></a></div>
+  <div class="xband"><a class="xcard" href="#bank"><b>Question bank</b><span>${BANK.length} multiple-choice questions, filter by chapter and Easy / Medium / Hard, instant feedback.</span></a>${Object.values(PAPERS).map(p=>{const st=stateOf(p);return `<a class="xcard" href="#${p.id}"><b>${esc(p.title)}</b><span>${p===EXAM?'2-hour timed mock final · 30% MCQ, 40% short cases, 30% integrated case':p.id==='prefinal'?'The course\'s 40-question pre-final · 2 hours · 98.5 pts':'New 40-question paper in the pre-final format · 2 hours · 98.5 pts'}${st&&!st.done?' · <em>in progress</em>':st&&st.done?` · last score ${st.score}/${st.total||100}`:''}</span></a>`}).join('')}</div>
   <div class="grid">${CH.map(ch=>{const [d,t]=chProgress(ch);const b=best[ch.n];return `<a class="card" href="#c${ch.n}" style="--c:${ch.color}"><div class="top"><b>${ch.n}</b><span>${esc(ch.title)}</span></div><div class="bot"><p>${esc(ch.hook)}</p><div class="meter" role="img" aria-label="${d} of ${t} pages read"><i style="width:${Math.round(d/t*100)}%"></i></div><div class="row"><span>${d}/${t} pages read</span><span>${b!=null?`Quiz best ${b}/${ch.mcq.length}`:`${ch.lessons.length} lessons`}</span></div></div></a>`}).join('')}</div>`;
 }
 /* ================= glossary underline + popups ================= */
@@ -166,7 +166,7 @@ function route(force){
   const h=location.hash.slice(1);const p=BYID[h];
   if(io){io.disconnect();io=null}
   clearInterval(exTimer);
-  if(h==='bank'||h==='final'){CUR=null;renderedChapter=null;setAccent(null);document.title=h==='bank'?'Question bank':'Final exam';layout.classList.remove('has-side');side.innerHTML='';
+  if(h==='bank'||PAPERS[h]){if(PAPERS[h])PAPER=PAPERS[h];CUR=null;renderedChapter=null;setAccent(null);document.title=h==='bank'?'Question bank':PAPER.title;layout.classList.remove('has-side');side.innerHTML='';
     main.innerHTML=`<div class="page wide noterm">${h==='bank'?bankHTML():''}</div>`;if(h==='bank')wireBank();else renderExam();updNav();scrollTo(0,0);return}
   if(!p){CUR=null;renderedChapter=null;setAccent(null);layout.classList.remove('has-side');side.innerHTML='';main.innerHTML=homeHTML();updNav();scrollTo(0,0);return}
   CUR=p;setAccent(p.ch);layout.classList.add('has-side');
@@ -217,69 +217,87 @@ function renderBank(){
     for(const o of $$('.o',q))o.onclick=()=>{if(b.id in ans)return;const j=+o.dataset.o;ans[b.id]=j===b.a;for(const x of $$('.o',q)){x.disabled=true;if(+x.dataset.o===b.a)x.classList.add('ok')}if(j!==b.a)o.classList.add('no');const fb=$('.fb',q);fb.hidden=false;fb.innerHTML=`<b class="sans">${j===b.a?'Correct.':'Not quite — the answer is '+String.fromCharCode(65+b.a)+'.'}</b> ${b.x}`;upd()}}
   upd();
 }
-/* ================= final exam ================= */
+/* ================= exams (mock final + MCQ practice papers) ================= */
 let exTimer=null;
-function exState(){return store.get('exam',null)}
-function exSave(st){store.set('exam',st)}
-const exParts=()=>{const L=[];EXAM.short.forEach((c,i)=>c.parts.forEach((p,j)=>L.push({k:`s${i}p${j}`,sec:'short',ci:i,p})));EXAM.full.parts.forEach((p,j)=>L.push({k:`fp${j}`,sec:'full',p}));return L};
+Object.assign(EXAM,{id:'final',key:'exam',title:'Mock final exam'});
+const PAPERS={final:EXAM,prefinal:PREFINAL,'practice-b':PAPERB};
+let PAPER=EXAM;
+const qPts=q=>q[5]!=null?q[5]:(PAPER.mcqPts||2.5);
+const stateOf=p=>store.get(p.key,null);
+function exState(){return store.get(PAPER.key,null)}
+function exSave(st){store.set(PAPER.key,st)}
+const exParts=()=>{const L=[];(PAPER.short||[]).forEach((c,i)=>c.parts.forEach((p,j)=>L.push({k:`s${i}p${j}`,sec:'short',ci:i,p})));if(PAPER.full)PAPER.full.parts.forEach((p,j)=>L.push({k:`fp${j}`,sec:'full',p}));return L};
+const mcqTotal=()=>PAPER.mcq.reduce((a,q)=>a+qPts(q),0);
+const sumPts=L=>L.reduce((a,x)=>a+x.p[3],0);
+const paperTotal=()=>mcqTotal()+sumPts(exParts());
 function pnum(v){if(v==null)return null;let s=String(v).trim();if(!s)return null;const neg=/^\(.*\)$/.test(s)||/^-/.test(s);s=s.replace(/[₱,\s%()\-]/g,'');if(!s)return null;const n=parseFloat(s);return isNaN(n)?null:(neg?-n:n)}
 const mmss=ms=>{const t=Math.max(0,Math.round(ms/1000));const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`};
+const r1=x=>Math.round(x*10)/10;
 function renderExam(){
   const st=exState();const pg=$('.page',main);
   if(st&&!st.done&&Date.now()>=st.end){gradeExam(true);return}
-  if(!st){pg.innerHTML=examIntro();$('#exStart').onclick=()=>{exSave({start:Date.now(),end:Date.now()+EXAM.minutes*60000,m:{},v:{},w:{},done:false});renderExam()};return}
-  if(st.done){pg.innerHTML=examResults(st);$('#exAgain').onclick=()=>{const b=$('#exAgainC');b.hidden=!b.hidden};$('#exAgainYes').onclick=()=>{store.set('exam',null);try{localStorage.removeItem('fa-exam')}catch(e){};renderExam()};return}
+  if(!st){pg.innerHTML=examIntro();$('#exStart').onclick=()=>{exSave({start:Date.now(),end:Date.now()+PAPER.minutes*60000,m:{},v:{},w:{},done:false});renderExam()};return}
+  if(st.done){pg.innerHTML=examResults(st);$('#exAgain').onclick=()=>{const b=$('#exAgainC');b.hidden=!b.hidden};$('#exAgainYes').onclick=()=>{try{localStorage.removeItem('fa-'+PAPER.key)}catch(e){};renderExam()};return}
   pg.innerHTML=examForm(st);wireExam();
 }
-function examIntro(){const n=EXAM.mcq.length;return `<h1 class="lt">Final exam</h1><p class="lead">A 2-hour mock final covering all ten chapters, pitched at the level of your pre- and post-midterm exams.</p>
-  ${tbl(['Part','Content','Points'],[['I. Multiple choice',`${n} questions × ${EXAM.mcqPts} pts`,`${n*EXAM.mcqPts} (30%)`],['II. Short cases',`${EXAM.short.length} cases × 10 pts: ${EXAM.short.map(c=>c.t.toLowerCase()).join(', ')}`,'40 (40%)'],['III. Full case','One integrated case: adjustments, statements and ratios','30 (30%)'],['Total','','100']],{num:[2],tot:true})}
-  <div class="box tip"><div class="bh"><i>!</i>How it works</div><ul><li>The 2-hour timer starts when you press Start and keeps running if you leave this page or close the browser. When it reaches zero, the exam is submitted automatically.</li><li>Written parts: type the final figure for each part (commas and ₱ are fine). There is a working-space box for each case — it isn't marked.</li><li>Answers are saved in this browser as you go. After you submit you get your score, the correct answers and full worked solutions.</li><li>Use a calculator and your PDF notes, as in an open-book exam.</li></ul></div>
-  <button class="start" id="exStart">Start exam — 2:00:00</button>`}
+const paperLinks=()=>`<p class="sans" style="font-size:14px">Other papers: ${Object.values(PAPERS).filter(p=>p!==PAPER).map(p=>`<a href="#${p.id}">${esc(p.title)}</a>`).join(' · ')}</p>`;
+function examIntro(){
+  const n=PAPER.mcq.length,mt=mcqTotal(),tot=paperTotal();
+  const rows=PAPER.short?[['I. Multiple choice',`${n} questions × ${PAPER.mcqPts} pts`,`${mt} (30%)`],['II. Short cases',`${PAPER.short.length} cases × 10 pts: ${PAPER.short.map(c=>c.t.toLowerCase()).join(', ')}`,'40 (40%)'],['III. Full case','One integrated case: adjustments, statements and ratios','30 (30%)'],['Total','',String(tot)]]
+    :[['Multiple choice',`${n} questions — ${PAPER.mcq.filter(q=>q[5]==null).length} × 2.5 pts${PAPER.mcq.some(q=>q[5]!=null)?' and '+PAPER.mcq.filter(q=>q[5]!=null).length+' × '+PAPER.mcq.find(q=>q[5]!=null)[5]+' pt':''}`,String(mt)],['Total','',String(tot)]];
+  return `<h1 class="lt">${esc(PAPER.title)}</h1><p class="lead">${PAPER.sub||'A 2-hour mock final covering all ten chapters, pitched at the level of your pre- and post-midterm exams.'}</p>
+  ${tbl(['Part','Content','Points'],rows,{num:[2],tot:true})}
+  ${PAPER.note?`<div class="box fix"><div class="bh"><i>✓</i>About this paper</div><p>${PAPER.note}</p></div>`:''}
+  <div class="box tip"><div class="bh"><i>!</i>How it works</div><ul><li>The ${PAPER.minutes/60}-hour timer starts when you press Start and keeps running if you leave this page or close the browser. When it reaches zero, the paper is submitted automatically.</li>${PAPER.short?'<li>Written parts: type the final figure for each part (commas and ₱ are fine). The working-space boxes are not marked.</li>':''}<li>Answers are saved in this browser as you go. After you submit you get your score, the correct answers and explanations.</li><li>Use a calculator and your PDF notes, as in an open-book exam.</li></ul></div>
+  <button class="start" id="exStart">Start — ${mmss(PAPER.minutes*60000)}</button>${paperLinks()}`}
 function examForm(st){
   const num=(k,lab,pts)=>`<label class="np"><span>${lab} <small>(${pts} pts)</small></span><input class="num" data-k="${k}" inputmode="decimal" autocomplete="off" value="${esc(st.v[k]||'')}"></label>`;
-  return `<div class="exbar" role="timer"><span>Time left <b id="exT">${mmss(st.end-Date.now())}</b></span><span id="exA"></span><button class="bbtn" id="exSub">Submit exam</button></div>
+  const mixed=PAPER.mcq.some(q=>q[5]!=null);
+  return `<div class="exbar" role="timer"><span>Time left <b id="exT">${mmss(st.end-Date.now())}</b></span><span id="exA"></span><button class="bbtn" id="exSub">Submit</button></div>
   <div id="exConf" class="box warn" hidden><div class="bh"><i>!</i>Submit now?</div><p id="exConfT"></p><p><button class="bbtn" id="exYes">Yes, submit</button> <button class="bbtn" id="exNo">Keep working</button></p></div>
-  <h1 class="lt">Final exam</h1>
-  <h2>Part I — Multiple choice (30 points)</h2><p class="sans" style="color:var(--mut)">${EXAM.mcqPts} points each. No feedback until you submit.</p>
-  ${EXAM.mcq.map((m,i)=>`<div class="mcq" data-q="${i}"><div class="q">${i+1}. ${m[0]}</div>${m[1].map((o,j)=>`<button class="o${st.m[i]===j?' sel':''}" data-o="${j}" aria-pressed="${st.m[i]===j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div>`).join('')}
-  <h2>Part II — Short cases (40 points)</h2>
-  ${EXAM.short.map((c,i)=>`<div class="case-q"><h3>Case ${i+1}: ${c.t} <small>(10 pts)</small></h3>${c.intro}<div class="nps">${c.parts.map((p,j)=>num(`s${i}p${j}`,`(${String.fromCharCode(97+j)}) ${p[0]}`,p[3])).join('')}</div><textarea data-w="s${i}" placeholder="Working space (not marked)">${esc(st.w['s'+i]||'')}</textarea></div>`).join('')}
-  <h2>Part III — Full case (30 points)</h2>
-  <div class="case-q"><h3>${EXAM.full.t}</h3>${EXAM.full.intro}<p><b>Required:</b> compute the following.</p><div class="nps">${EXAM.full.parts.map((p,j)=>num(`fp${j}`,`(${j+1}) ${p[0]}`,p[3])).join('')}</div><textarea data-w="f" placeholder="Working space (not marked)">${esc(st.w.f||'')}</textarea></div>
-  <p><button class="start" id="exSub2">Submit exam</button></p>`}
+  <h1 class="lt">${esc(PAPER.title)}</h1>
+  <h2>${PAPER.short?'Part I — ':''}Multiple choice (${mcqTotal()} points)</h2><p class="sans" style="color:var(--mut)">${mixed?'Points are shown on each question.':PAPER.mcqPts+' points each.'} No feedback until you submit.</p>
+  ${PAPER.mcq.map((m,i)=>`<div class="mcq" data-q="${i}"><div class="q">${i+1}. ${m[0]}${mixed?` <small class="sans" style="color:var(--mut)">(${qPts(m)} pt${qPts(m)===1?'':'s'})</small>`:''}</div>${m[1].map((o,j)=>`<button class="o${st.m[i]===j?' sel':''}" data-o="${j}" aria-pressed="${st.m[i]===j}">${String.fromCharCode(65+j)}. ${o}</button>`).join('')}</div>`).join('')}
+  ${PAPER.short?`<h2>Part II — Short cases (40 points)</h2>
+  ${PAPER.short.map((c,i)=>`<div class="case-q"><h3>Case ${i+1}: ${c.t} <small>(10 pts)</small></h3>${c.intro}<div class="nps">${c.parts.map((p,j)=>num(`s${i}p${j}`,`(${String.fromCharCode(97+j)}) ${p[0]}`,p[3])).join('')}</div><textarea data-w="s${i}" placeholder="Working space (not marked)">${esc(st.w['s'+i]||'')}</textarea></div>`).join('')}`:''}
+  ${PAPER.full?`<h2>Part III — Full case (30 points)</h2>
+  <div class="case-q"><h3>${PAPER.full.t}</h3>${PAPER.full.intro}<p><b>Required:</b> compute the following.</p><div class="nps">${PAPER.full.parts.map((p,j)=>num(`fp${j}`,`(${j+1}) ${p[0]}`,p[3])).join('')}</div><textarea data-w="f" placeholder="Working space (not marked)">${esc(st.w.f||'')}</textarea></div>`:''}
+  <p><button class="start" id="exSub2">Submit</button></p>`}
 function wireExam(){
-  const st=exState();
-  const cnt=()=>{const s=exState();const nm=Object.keys(s.m).length,nv=exParts().filter(x=>pnum(s.v[x.k])!=null).length;return [nm,nv,EXAM.mcq.length,exParts().length]};
-  const updA=()=>{const [a,b,c,d]=cnt();$('#exA').textContent=`Answered: MCQ ${a}/${c} · written ${b}/${d}`};
+  const cnt=()=>{const s=exState();const nm=Object.keys(s.m).length,nv=exParts().filter(x=>pnum(s.v[x.k])!=null).length;return [nm,nv,PAPER.mcq.length,exParts().length]};
+  const updA=()=>{const [a,b,c,d]=cnt();$('#exA').textContent=`Answered: MCQ ${a}/${c}`+(d?` · written ${b}/${d}`:'')};
   for(const q of $$('.mcq[data-q]',main))for(const o of $$('.o',q))o.onclick=()=>{const s=exState();s.m[+q.dataset.q]=+o.dataset.o;exSave(s);for(const x of $$('.o',q)){x.classList.toggle('sel',x===o);x.setAttribute('aria-pressed',x===o)}updA()};
   for(const i of $$('input.num',main))i.oninput=()=>{const s=exState();s.v[i.dataset.k]=i.value;exSave(s);updA()};
   for(const t of $$('textarea[data-w]',main))t.oninput=()=>{const s=exState();s.w[t.dataset.w]=t.value;exSave(s)};
-  const ask=()=>{const [a,b,c,d]=cnt();$('#exConfT').textContent=(a<c||b<d)?`You have ${c-a} unanswered MCQ and ${d-b} unanswered written parts. Submitting ends the exam.`:'All questions answered. Submitting ends the exam.';$('#exConf').hidden=false;$('#exConf').scrollIntoView({block:'center'})};
+  const ask=()=>{const [a,b,c,d]=cnt();$('#exConfT').textContent=(a<c||b<d)?`You have ${c-a} unanswered multiple-choice question${c-a===1?'':'s'}${d?` and ${d-b} unanswered written part${d-b===1?'':'s'}`:''}. Submitting ends the attempt.`:'All questions answered. Submitting ends the attempt.';$('#exConf').hidden=false;$('#exConf').scrollIntoView({block:'center'})};
   $('#exSub').onclick=ask;$('#exSub2').onclick=ask;$('#exNo').onclick=()=>$('#exConf').hidden=true;$('#exYes').onclick=()=>gradeExam(false);
   updA();
-  const tick=()=>{const left=exState().end-Date.now();const el=$('#exT');if(!el){clearInterval(exTimer);return}el.textContent=mmss(left);$('.exbar').classList.toggle('low',left<600000);if(left<=0){clearInterval(exTimer);gradeExam(true)}};
+  const tick=()=>{const s=exState();const el=$('#exT');if(!el||!s){clearInterval(exTimer);return}const left=s.end-Date.now();el.textContent=mmss(left);$('.exbar').classList.toggle('low',left<600000);if(left<=0){clearInterval(exTimer);gradeExam(true)}};
   clearInterval(exTimer);exTimer=setInterval(tick,1000);tick();
 }
 function gradeExam(auto){
   clearInterval(exTimer);const st=exState();if(!st)return;
-  let m=0;EXAM.mcq.forEach((q,i)=>{if(st.m[i]===q[2])m+=EXAM.mcqPts});
+  let m=0;PAPER.mcq.forEach((q,i)=>{if(st.m[i]===q[2])m+=qPts(q)});
   let s=0,f=0;for(const x of exParts()){const v=pnum(st.v[x.k]);const ok=v!=null&&Math.abs(v-x.p[1])<=x.p[2]+1e-9;if(ok){if(x.sec==='short')s+=x.p[3];else f+=x.p[3]}}
-  Object.assign(st,{done:true,auto,mScore:m,sScore:s,fScore:f,score:Math.round((m+s+f)*10)/10,used:Math.min(Date.now(),st.end)-st.start});exSave(st);
-  if(location.hash==='#final')renderExam();scrollTo(0,0);toast(auto?'Time is up — your exam was submitted.':'Exam submitted.');
+  Object.assign(st,{done:true,auto,mScore:r1(m),sScore:s,fScore:f,score:r1(m+s+f),total:paperTotal(),used:Math.min(Date.now(),st.end)-st.start});exSave(st);
+  if(location.hash==='#'+PAPER.id)renderExam();scrollTo(0,0);toast(auto?'Time is up — your paper was submitted.':'Paper submitted.');
 }
 function examResults(st){
+  const tot=paperTotal(),pct=st.score/tot*100;
   const row=(lab,k,p)=>{const v=pnum(st.v[k]);const ok=v!=null&&Math.abs(v-p[1])<=p[2]+1e-9;return `<tr class="${ok?'rok':'rno'}"><td>${lab}</td><td class="n">${st.v[k]?esc(st.v[k]):'—'}</td><td class="n">${fm(p[1])}</td><td class="n">${ok?p[3]:0} / ${p[3]}</td></tr>`};
-  const grade=st.score>=90?'Excellent':st.score>=75?'Good — passing comfortably':st.score>=60?'Passing — review the parts you missed':'Below passing — work through the solutions and retake';
-  return `<h1 class="lt">Final exam — results</h1>
-  <div class="result"><div class="big">${st.score}<small>/100</small></div><div><b>${grade}</b><br><span class="sans">Part I ${st.mScore}/30 · Part II ${st.sScore}/40 · Part III ${st.fScore}/30 · time used ${mmss(st.used)}${st.auto?' (auto-submitted)':''}</span></div></div>
-  <p><button class="bbtn" id="exAgain">Retake exam</button></p><div id="exAgainC" class="box warn" hidden><div class="bh"><i>!</i>Retake?</div><p>This clears your answers and this result, and starts a fresh 2-hour attempt.</p><p><button class="bbtn" id="exAgainYes">Yes, clear and retake</button></p></div>
-  <h2>Part I — Multiple choice</h2>
-  ${EXAM.mcq.map((q,i)=>{const a=st.m[i];return `<div class="mcq"><div class="qmeta"><span style="color:${CH[q[4]-1].color}">Ch ${q[4]}</span><span>${a===q[2]?'✓ '+EXAM.mcqPts+' pts':'✗ 0 pts'}</span></div><div class="q">${i+1}. ${q[0]}</div>${q[1].map((o,j)=>`<button class="o${j===q[2]?' ok':j===a?' no':''}" disabled>${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="fb">${a==null?'<b class="sans">Not answered.</b> ':''}${q[3]}</div></div>`}).join('')}
-  <h2>Part II — Short cases</h2>
-  ${EXAM.short.map((c,i)=>`<div class="case-q"><h3>Case ${i+1}: ${c.t}</h3><table><thead><tr><th>Part</th><th class="n">Your answer</th><th class="n">Correct</th><th class="n">Points</th></tr></thead><tbody>${c.parts.map((p,j)=>row(`(${String.fromCharCode(97+j)}) ${p[0]}`,`s${i}p${j}`,p)).join('')}</tbody></table><details><summary>Worked solution</summary><div class="ans">${c.sol()}</div></details></div>`).join('')}
-  <h2>Part III — Full case</h2>
-  <div class="case-q"><h3>${EXAM.full.t}</h3><table><thead><tr><th>Part</th><th class="n">Your answer</th><th class="n">Correct</th><th class="n">Points</th></tr></thead><tbody>${EXAM.full.parts.map((p,j)=>row(`(${j+1}) ${p[0]}`,`fp${j}`,p)).join('')}</tbody></table><details open><summary>Worked solution</summary><div class="ans">${EXAM.full.sol()}</div></details></div>`}
-
+  const grade=pct>=90?'Excellent':pct>=75?'Good — passing comfortably':pct>=60?'Passing — review the items you missed':'Below passing — work through the explanations and retake';
+  const ch=q=>q[4]&&CH[q[4]-1]?`<span style="color:${CH[q[4]-1].color}">Ch ${q[4]} · ${esc(CH[q[4]-1].title)}</span>`:'<span></span>';
+  const parts=PAPER.short?`Part I ${st.mScore}/${mcqTotal()} · Part II ${st.sScore}/40 · Part III ${st.fScore}/30 · `:`${PAPER.mcq.filter((q,i)=>st.m[i]===q[2]).length} of ${PAPER.mcq.length} correct · `;
+  return `<h1 class="lt">${esc(PAPER.title)} — results</h1>
+  <div class="result"><div class="big">${st.score}<small>/${tot}</small></div><div><b>${grade}</b> (${r1(pct)}%)<br><span class="sans">${parts}time used ${mmss(st.used)}${st.auto?' (auto-submitted)':''}</span></div></div>
+  <p><button class="bbtn" id="exAgain">Retake</button></p><div id="exAgainC" class="box warn" hidden><div class="bh"><i>!</i>Retake?</div><p>This clears your answers and this result, and starts a fresh ${PAPER.minutes/60}-hour attempt.</p><p><button class="bbtn" id="exAgainYes">Yes, clear and retake</button></p></div>
+  ${paperLinks()}
+  <h2>${PAPER.short?'Part I — ':''}Multiple choice</h2>
+  ${PAPER.mcq.map((q,i)=>{const a=st.m[i];return `<div class="mcq"><div class="qmeta">${ch(q)}<span>${a===q[2]?'✓ '+qPts(q)+' pts':'✗ 0 pts'}</span></div><div class="q">${i+1}. ${q[0]}</div>${q[1].map((o,j)=>`<button class="o${j===q[2]?' ok':j===a?' no':''}" disabled>${String.fromCharCode(65+j)}. ${o}</button>`).join('')}<div class="fb">${a==null?'<b class="sans">Not answered.</b> ':''}${q[3]}</div></div>`}).join('')}
+  ${PAPER.short?`<h2>Part II — Short cases</h2>
+  ${PAPER.short.map((c,i)=>`<div class="case-q"><h3>Case ${i+1}: ${c.t}</h3><table><thead><tr><th>Part</th><th class="n">Your answer</th><th class="n">Correct</th><th class="n">Points</th></tr></thead><tbody>${c.parts.map((p,j)=>row(`(${String.fromCharCode(97+j)}) ${p[0]}`,`s${i}p${j}`,p)).join('')}</tbody></table><details><summary>Worked solution</summary><div class="ans">${c.sol()}</div></details></div>`).join('')}`:''}
+  ${PAPER.full?`<h2>Part III — Full case</h2>
+  <div class="case-q"><h3>${PAPER.full.t}</h3><table><thead><tr><th>Part</th><th class="n">Your answer</th><th class="n">Correct</th><th class="n">Points</th></tr></thead><tbody>${PAPER.full.parts.map((p,j)=>row(`(${j+1}) ${p[0]}`,`fp${j}`,p)).join('')}</tbody></table><details open><summary>Worked solution</summary><div class="ans">${PAPER.full.sol()}</div></details></div>`:''}`}
 addEventListener('hashchange',()=>route());
 /* ================= toast ================= */
 let tt;function toast(m,ms=3500){let t=$('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,ms)}
